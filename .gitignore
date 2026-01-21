@@ -1,0 +1,15 @@
+#Python venv
+venv/
+.venv/
+
+
+#Environment file
+.env
+
+#sample (sensitive)
+sample/*
+!sample/README_sample.md
+
+#Outputs
+result.json
+
