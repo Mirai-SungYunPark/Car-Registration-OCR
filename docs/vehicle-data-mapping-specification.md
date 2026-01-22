@@ -1,4 +1,10 @@
-# Vehicle Data Mapping Specification v2
+# Vehicle Data Mapping Specification
+
+**Document type** : Data Mapping Specification
+**Date** : 2026-01-21  
+**Author** : Ian  
+**version** : 1.2
+**Status** : Implemented
 
 **OCR + Autobegins → CS Payload**
 
@@ -84,7 +90,7 @@ in the final CS payload.
 | 자동차등록번호  | carNum                  | car_registration_number | -                | OCR       | O        | OCR car number required to trigger API                                    |
 | 소유주명        | ownerName               | owner_name              | -                | OCR       | O        | OCR owner name required to trigger API                                    |
 | 주소            | ownerAddress            | address2                | -                | OCR       | △        | it can be empty because of template differece                             |
-| 차종            | carType                 | car_kind                | cargubun         | API & OCR | O        | `carType` is constructed as `cargubun`(`car_kind`) using both API and OCR |
+| 차종            | carType                 | car_kind                | shapegubun         | API & OCR | O        | `carType` is constructed as `shapegubun`(`car_kind`) using both API and OCR |
 | 용도            | usage                   | usage                   | -                | OCR       | O        | if OCR Confidence <= 0.95, highlight text to manual check                  |
 | 제조사          | makerName               | -                       | makerName        | API       | O        | API authoritative                                                         |
 | 차명            | regName                 | car_name                | regname          | API       | O        | car name based on car registration                                        |
@@ -159,12 +165,12 @@ The following CS payload fields are constructed
 by combining OCR and API data, rather than applying
 a strict override rule:
 
-- `carType`: constructed as `cargubun(car_kind)`
-  - `cargubun` is sourced from Autobegins API
+- `carType`: constructed as `(car_kind)`
+  - `shapegubun` is sourced from Autobegins API
   - `car_kind` is sourced from OCR
 
 carType represents a composite classification derived from
-both registration type (car_kind) and administrative category (cargubun).
+both registration type (car_kind) and administrative category (shapegubun).
 In failure cases, `carType` is populated using OCR `car_kind` only.
 
 ### Trigger Fields (Block API Call)
